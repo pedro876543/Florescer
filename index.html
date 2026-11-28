@@ -107,6 +107,9 @@ body[data-tema="lacosverdes"]{--bg:#e2eedc;--gold:#1f6b3a;background-image:repea
 body[data-tema="ramosperola"]{--bg:#ecefd6;--gold:#85691d;background-image:radial-gradient(rgba(255,255,255,.85) 4px,transparent 5px);background-size:36px 36px}
 body[data-tema="sacoladourada"]{--bg:#f2e4c9;--gold:#8c6414;background-image:radial-gradient(rgba(255,255,255,.8) 2px,transparent 3px),radial-gradient(ellipse at 50% 10%,#fff4d6,transparent 65%);background-size:22px 22px,100% 100%}
 #detail #dd:empty+#dt:empty+#ficha[hidden]+.tams[hidden]+.zap{margin-top:34px}
+.rodape{margin-top:44px;padding-top:22px;border-top:1px solid var(--gold)}
+#insta{display:inline-block;max-width:100%;padding:10px 22px;border:1px solid var(--gold);border-radius:30px;background:#fff9ee;color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+#insta:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 </style></head><body><button type="button" id="fechar" aria-label="Voltar à coleção" title="Voltar à coleção"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><div id="chuva" aria-hidden="true"></div><div id="adm" hidden>
 <div class="box" id="login">
 <h2>Área administrativa</h2>
@@ -137,6 +140,7 @@ body[data-tema="sacoladourada"]{--bg:#f2e4c9;--gold:#8c6414;background-image:rad
 <a class="zap" id="zd" href="#" target="_blank" rel="noopener">Me chame no WhatsApp</a><br>
 <button class="back" id="bk">Voltar à coleção</button>
 <div class="nav"><button id="pv">← anterior</button><button id="nx">próximo →</button></div></section>
+<footer class="rodape"><a id="insta" href="https://www.instagram.com/__atelierflorescer/" target="_blank" rel="noopener">Instagram: @__atelierflorescer</a></footer>
 <canvas id="heat" aria-hidden="true"></canvas>
 </div>
 <script>
@@ -413,7 +417,7 @@ const emAdm=()=>location.hash==="#adm";
 const telaAtual=()=>T.style.display==="block"?D[+T.dataset.i].n:"";
 /* Cada clique é guardado em relação ao elemento clicado, para o mapa
    continuar no lugar certo em telas de tamanhos diferentes. */
-const ALVOS=["#itens","#valor","#nota","#enfeite","#lema","#tp","#tg","#zd","#zl","#dt","#bk","#pv","#nx","#di","#dn","#dd",".card",".brand","h1",".sub"];
+const ALVOS=["#insta","#itens","#valor","#nota","#enfeite","#lema","#tp","#tg","#zd","#zl","#dt","#bk","#pv","#nx","#di","#dn","#dd",".card",".brand","h1",".sub"];
 function achar(chave){
   if(chave==="wrap")return wrap;
   if(chave.startsWith(".card:"))return document.querySelector('.card[data-i="'+chave.slice(6)+'"]');
